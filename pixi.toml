@@ -1,0 +1,18 @@
+[workspace]
+authors = ["slothman-521", "epiccoder9163"]
+channels = ['conda-forge']
+name = "sysml-v2-picarx"
+platforms = ['linux-aarch64', 'linux-64', 'osx-arm64', 'osx-64', 'win-64']
+version = "0.1.0"
+
+[tasks]
+check = "git diff --check"
+list-models = "git ls-files 'models/*.sysml'"
+jupyter = "jupyter lab"
+
+[dependencies]
+python = ">=3.10"
+jupyterlab = ">=4.7.0,<5"
+
+[pypi-dependencies]
+opensysml = ">=0.14.1, <0.15"
