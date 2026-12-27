@@ -1,1 +1,1 @@
-# SysML-v2-Lego-Robot
+# SysML-v2-PicarX
