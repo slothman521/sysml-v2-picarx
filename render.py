@@ -2,6 +2,7 @@
 
 import cairosvg
 import pygame
+import time
 
 # Draw new model on screen
 def new(model):
@@ -15,6 +16,36 @@ def new(model):
     screen_width = pygame.Surface.get_width(surface)
     screen_height = pygame.Surface.get_height(surface)
     print("Screen dimensions: " + str(screen_width) + "x" + str(screen_height))
+
+    # Temporary hardcoded image string
+    name = "pascal-debrunner.jpg"
+    
+    # Load new image from file
+    image = pygame.image.load("./temp/" + name)
+    
+    # Get the scaling ratio for the image
+    screen_size = display.get_size()
+    image_size = image.get_size()
+    scale = min(
+        screen_size[0] / image_size[0],
+        screen_size[1] / image_size[1],
+    )
+    scaled_size = (
+        round(image_size[0] * scale),
+        round(image_size[1] * scale),
+    )
+
+    # Update image surface with new scaled size
+    scaled_image = pygame.transform.smoothscale(image, scaled_size)
+    position = (
+        (screen_size[0] - scaled_size[0]) // 2,
+        (screen_size[1] - scaled_size[1]) // 2,
+    )
+
+
+    # Draw that image onto the screen, then update it
+    display.blit(scaled_image, position)
+    pygame.display.flip()
 
 
 
