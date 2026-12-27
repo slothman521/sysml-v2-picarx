@@ -17,11 +17,11 @@ def new(model):
     screen_height = pygame.Surface.get_height(surface)
     print("Screen dimensions: " + str(screen_width) + "x" + str(screen_height))
 
-    # Temporary hardcoded image string
-    name = "pascal-debrunner.jpg"
-    
+    # Convert SVG file to PNG
+    cairosvg.svg2png(url="./temp/model.svg", write_to="./temp/model.png")
+
     # Load new image from file
-    image = pygame.image.load("./temp/" + name)
+    image = pygame.image.load("./temp/model.png")
     
     # Get the scaling ratio for the image
     screen_size = display.get_size()
